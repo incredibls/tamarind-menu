@@ -1,4 +1,4 @@
-/* Staff cabinet: live list of sent orders, confirm with a table, additions, paid / cancel, own stats. */
+/* Staff cabinet: live list of sent orders, confirm with a table, additions, paid / cancel, own stats, orders for guests without a phone. */
 (function () {
   'use strict';
 
@@ -145,17 +145,17 @@
         '<span id="live"></span></div>' +
         '<button class="sound-note" id="sound-note" type="button"' + (audio ? ' hidden' : '') + '>' + esc(L('soundOn')) + '</button>' +
         (listErr ? '<p class="cab-err" role="alert">' + esc(listErr) + '</p>' : '') +
-        (tab === 'orders' ? ordersHtml() : statsHtml());
+        (tab === 'orders' ? '<button class="btn btn-dark new-order" type="button" data-s="new">+ ' + esc(L('newOrder')) + '</button>' + ordersHtml() : statsHtml());
       renderLive();
       if (ed) renderEditor();
     }
     c.render = render;
 
-    // ---------- editor: table, items, add dishes
+    // ---------- editor: table, items, add dishes (o = null: a new order by the waiter)
     function openEditor(o) {
       ed = {
-        order: o, table: o.table_no || 0, err: '', pickOpen: false,
-        lines: o.items.filter(function (i) { return i.state !== 'removed'; }).map(function (i) {
+        order: o, table: (o && o.table_no) || 0, err: '', pickOpen: false,
+        lines: !o ? [] : o.items.filter(function (i) { return i.state !== 'removed'; }).map(function (i) {
           return { line: i.line, id: i.id, v: i.v, name: i.name, q: i.q, q0: i.q, price: +i.price, state: i.state };
         })
       };
@@ -199,9 +199,9 @@
     }
     function renderEditor() {
       if (!ed) return;
-      var o = ed.order, isNew = o.status === 'new';
+      var o = ed.order, isNew = !o || o.status === 'new';
       var hasPend = ed.lines.some(function (l) { return l.state === 'pending'; });
-      $('ed-title').textContent = L('order') + ' № ' + o.code;
+      $('ed-title').textContent = o ? L('order') + ' № ' + o.code : L('newOrder');
       var tables = '';
       for (var t = 1; t <= TABLES; t++) {
         tables += '<button type="button" class="tbl" data-s="table" data-t="' + t + '" aria-pressed="' + (ed.table === t) + '">' + t + '</button>';
@@ -210,7 +210,7 @@
       $('ed-body').innerHTML = '<h3 class="cab-sub">' + esc(L('chooseTable')) + '</h3><div class="tables' + (ed.table ? '' : ' need') + '">' + tables + '</div>' +
         '<ul class="ol ed-lines">' + ed.lines.map(function (l, k) {
           var d = c.dishName(l.id, l.v, l.name);
-          var add = !isNew && l.state === 'pending', tag = add ? L('pendAdd') : (!l.line ? L('newLine') : '');
+          var add = !isNew && l.state === 'pending', tag = add ? L('pendAdd') : (!l.line && o ? L('newLine') : '');
           return '<li class="' + (add ? 'pend' : '') + (l.q ? '' : ' gone') + '"><div class="on">' + esc(d.name) +
             (d.variant ? '<span class="ov">' + esc(d.variant) + '</span>' : '') + (tag ? '<span class="tag">' + esc(tag) + '</span>' : '') +
             (l.q ? '' : '<span class="tag">' + esc(L('willRemove')) + '</span>') + '</div>' +
@@ -232,9 +232,11 @@
       var lines = ed.lines.filter(function (l) { return l.line || l.q > 0; }).map(function (l) {
         return l.line ? { line: l.line, q: l.q } : { id: l.id, v: l.v, q: l.q };
       });
+      if (!ed.order && !lines.length) { ed.err = L('e_no_dishes'); renderEditor(); return; }
       busy = true; ed.err = '';
       renderEditor();
-      c.rpc('staff_save_order', { p_order: ed.order.id, p_table: ed.table, p_lines: lines }).then(function () {
+      (ed.order ? c.rpc('staff_save_order', { p_order: ed.order.id, p_table: ed.table, p_lines: lines })
+        : c.rpc('staff_create_order', { p_table: ed.table, p_lines: lines })).then(function () {
         busy = false;
         closeEditor();
         refresh();
@@ -247,7 +249,7 @@
       var ask = status === 'paid' ? L('askPaid', { n: o.code, sum: c.money(o.total) }) : L('askCancel', { n: o.code });
       if (!window.confirm(ask)) return;
       c.rpc('staff_set_status', { p_order: o.id, p_status: status }).then(function () {
-        if (ed && ed.order.id === o.id) closeEditor();
+        if (ed && ed.order && ed.order.id === o.id) closeEditor();
         refresh();
       }, function (e) {
         listErr = c.errText(e);
@@ -271,6 +273,7 @@
           if (tab === 'stats') loadStats();
           render();
           break;
+        case 'new': openEditor(null); break;
         case 'edit': openEditor(findOrder(b)); break;
         case 'paid': setStatus(findOrder(b), 'paid'); break;
         case 'cancel': setStatus(findOrder(b), 'cancelled'); break;
@@ -286,6 +289,7 @@
           var ex = ed.lines.filter(function (l) { return !l.line && l.id === id && l.v === v; })[0];
           if (ex) ex.q = Math.min(99, ex.q + 1);
           else ed.lines.push({ line: null, id: id, v: v, name: id, q: 1, price: priceOf(id, v), state: 'new' });
+          ed.err = '';
           renderEditor();
           break;
         case 'pick-toggle': ed.pickOpen = !ed.pickOpen; renderEditor(); if (ed.pickOpen) $('pick-q').focus(); break;

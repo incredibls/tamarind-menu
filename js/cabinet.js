@@ -15,7 +15,7 @@
       ownerOnly: 'Trang này chỉ dành cho chủ quán.', notConfigured: 'Chưa cấu hình Supabase (data/config.json).',
       libFail: 'Không tải được thư viện. Kiểm tra internet và tải lại trang.', loading: 'Đang tải…',
       orders: 'Đơn hàng', myStats: 'Thống kê của tôi', stats: 'Thống kê', staffTab: 'Nhân viên',
-      newOrders: 'Đơn mới', serving: 'Đang phục vụ', noOrders: 'Chưa có đơn nào.',
+      newOrders: 'Đơn mới', serving: 'Đang phục vụ', noOrders: 'Chưa có đơn nào.', newOrder: 'Đơn mới',
       order: 'Đơn', table: 'Bàn', noTable: 'Chưa có bàn', confirm: 'Xác nhận', confirmAdd: 'Xác nhận món thêm', edit: 'Sửa', save: 'Lưu',
       markPaid: 'Đã thanh toán', cancelOrder: 'Hủy đơn', close: 'Đóng',
       askPaid: 'Đơn № {n} đã thanh toán {sum}?', askCancel: 'Hủy đơn № {n}?',
@@ -30,7 +30,7 @@
       waiter: 'Nhân viên', all: 'Tất cả', ownerLink: 'Trang chủ quán', staffLink: 'Trang nhân viên', paidOnly: 'Chỉ tính đơn đã thanh toán.',
       e_forbidden: 'Không có quyền.', e_expired: 'Đơn đã hết hạn (quá 30 phút).', e_closed: 'Đơn đã đóng.', e_table_required: 'Hãy chọn bàn.',
       e_empty: 'Đơn không còn món nào — hãy hủy đơn.', e_pending_items: 'Còn món thêm chưa xác nhận.', e_not_accepted: 'Đơn chưa được xác nhận.',
-      e_unavailable: 'Món không có trong bảng giá.', e_self: 'Không thể tự khóa tài khoản chủ quán.', e_network: 'Lỗi mạng. Thử lại.', e_bad_range: 'Khoảng ngày không hợp lệ (tối đa 400 ngày, “Từ” không sau “Đến”).', e_generic: 'Lỗi'
+      e_unavailable: 'Món không có trong bảng giá.', e_no_dishes: 'Hãy thêm món.', e_too_many: 'Tối đa 30 món một đơn.', e_self: 'Không thể tự khóa tài khoản chủ quán.', e_network: 'Lỗi mạng. Thử lại.', e_bad_range: 'Khoảng ngày không hợp lệ (tối đa 400 ngày, “Từ” không sau “Đến”).', e_generic: 'Lỗi'
     },
     en: {
       langName: 'English', appStaff: 'Staff', appOwner: 'Owner',
@@ -40,7 +40,7 @@
       ownerOnly: 'This page is for the owner only.', notConfigured: 'Supabase is not configured (data/config.json).',
       libFail: 'Could not load the library. Check the internet and reload.', loading: 'Loading…',
       orders: 'Orders', myStats: 'My stats', stats: 'Statistics', staffTab: 'Staff',
-      newOrders: 'New orders', serving: 'Being served', noOrders: 'No orders yet.',
+      newOrders: 'New orders', serving: 'Being served', noOrders: 'No orders yet.', newOrder: 'New order',
       order: 'Order', table: 'Table', noTable: 'No table yet', confirm: 'Confirm', confirmAdd: 'Confirm additions', edit: 'Edit', save: 'Save',
       markPaid: 'Paid', cancelOrder: 'Cancel order', close: 'Close',
       askPaid: 'Mark order № {n} as paid ({sum})?', askCancel: 'Cancel order № {n}?',
@@ -55,7 +55,7 @@
       waiter: 'Waiter', all: 'All', ownerLink: 'Owner page', staffLink: 'Staff page', paidOnly: 'Only paid orders are counted.',
       e_forbidden: 'Not allowed.', e_expired: 'The order expired (30 min).', e_closed: 'The order is closed.', e_table_required: 'Choose a table.',
       e_empty: 'No dishes left — cancel the order instead.', e_pending_items: 'There are unconfirmed additions.', e_not_accepted: 'The order is not confirmed yet.',
-      e_unavailable: 'The dish is not in the price list.', e_self: 'You cannot lock yourself out.', e_network: 'Network error. Try again.', e_bad_range: 'Invalid date range (max 400 days, “From” not after “To”).', e_generic: 'Error'
+      e_unavailable: 'The dish is not in the price list.', e_no_dishes: 'Add at least one dish.', e_too_many: 'Up to 30 dishes per order.', e_self: 'You cannot lock yourself out.', e_network: 'Network error. Try again.', e_bad_range: 'Invalid date range (max 400 days, “From” not after “To”).', e_generic: 'Error'
     },
     ru: {
       langName: 'Русский', appStaff: 'Официант', appOwner: 'Владелец',
@@ -65,7 +65,7 @@
       ownerOnly: 'Эта страница только для владельца.', notConfigured: 'Supabase не настроен (data/config.json).',
       libFail: 'Не загрузилась библиотека. Проверьте интернет и обновите страницу.', loading: 'Загрузка…',
       orders: 'Заказы', myStats: 'Моя статистика', stats: 'Статистика', staffTab: 'Персонал',
-      newOrders: 'Новые заказы', serving: 'Обслуживаются', noOrders: 'Заказов пока нет.',
+      newOrders: 'Новые заказы', serving: 'Обслуживаются', noOrders: 'Заказов пока нет.', newOrder: 'Новый заказ',
       order: 'Заказ', table: 'Стол', noTable: 'Стол не назначен', confirm: 'Подтвердить', confirmAdd: 'Подтвердить добавку', edit: 'Изменить', save: 'Сохранить',
       markPaid: 'Оплачен', cancelOrder: 'Отменить заказ', close: 'Закрыть',
       askPaid: 'Заказ № {n} оплачен ({sum})?', askCancel: 'Отменить заказ № {n}?',
@@ -80,7 +80,7 @@
       waiter: 'Официант', all: 'Все', ownerLink: 'Кабинет владельца', staffLink: 'Кабинет официанта', paidOnly: 'Считаются только оплаченные заказы.',
       e_forbidden: 'Нет доступа.', e_expired: 'Заказ просрочен (30 мин).', e_closed: 'Заказ уже закрыт.', e_table_required: 'Выберите стол.',
       e_empty: 'В заказе не осталось блюд — отмените его.', e_pending_items: 'Есть неподтверждённые добавки.', e_not_accepted: 'Заказ ещё не подтверждён.',
-      e_unavailable: 'Блюда нет в прайсе.', e_self: 'Нельзя отключить самого себя.', e_network: 'Ошибка сети. Повторите.', e_bad_range: 'Неверный период (не больше 400 дней, «С» не позже «По»).', e_generic: 'Ошибка'
+      e_unavailable: 'Блюда нет в прайсе.', e_no_dishes: 'Добавьте блюдо.', e_too_many: 'Не больше 30 блюд в заказе.', e_self: 'Нельзя отключить самого себя.', e_network: 'Ошибка сети. Повторите.', e_bad_range: 'Неверный период (не больше 400 дней, «С» не позже «По»).', e_generic: 'Ошибка'
     }
   };
 
