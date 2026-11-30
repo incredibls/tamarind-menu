@@ -287,7 +287,7 @@
     return h + '</div>';
   }
   function sendErrText(e) {
-    var map = { rate_limited: 'errRate', too_many: 'errTooMany', unavailable: 'errUnavail' };
+    var map = { rate_limited: 'errRate', too_many: 'errTooMany', unavailable: 'errUnavail', busy: 'errBusy' };
     return L(map[e && e.code] || 'errSend');
   }
   function sendOrder() {

@@ -64,7 +64,8 @@ window.TT_I18N = {
     errSend: 'Could not send. Check the internet or show this screen to the waiter.',
     errRate: 'Too many sends from this phone. Please call the waiter.',
     errTooMany: 'At most 30 dishes per send.',
-    errUnavail: 'Some dishes are no longer available. Please ask the waiter.'
+    errUnavail: 'Some dishes are no longer available. Please ask the waiter.',
+    errBusy: 'Many orders are waiting right now. Please call the waiter or try again in a few minutes.'
   },
   ru: {
     langName: 'Русский',
@@ -130,7 +131,8 @@ window.TT_I18N = {
     errSend: 'Не удалось отправить. Проверьте интернет или покажите этот экран официанту.',
     errRate: 'Слишком много отправок с этого телефона. Позовите, пожалуйста, официанта.',
     errTooMany: 'Не больше 30 блюд за одну отправку.',
-    errUnavail: 'Некоторых блюд уже нет. Уточните у официанта.'
+    errUnavail: 'Некоторых блюд уже нет. Уточните у официанта.',
+    errBusy: 'Сейчас много заказов ждут подтверждения. Позовите официанта или попробуйте через несколько минут.'
   },
   ko: {
     langName: '한국어',
@@ -196,7 +198,8 @@ window.TT_I18N = {
     errSend: '보내지 못했습니다. 인터넷을 확인하거나 이 화면을 직원에게 보여 주세요.',
     errRate: '이 휴대폰에서 너무 많이 보냈습니다. 직원을 불러 주세요.',
     errTooMany: '한 번에 최대 30개까지 보낼 수 있습니다.',
-    errUnavail: '일부 메뉴는 현재 주문할 수 없습니다. 직원에게 문의해 주세요.'
+    errUnavail: '일부 메뉴는 현재 주문할 수 없습니다. 직원에게 문의해 주세요.',
+    errBusy: '지금 확인을 기다리는 주문이 많습니다. 직원을 부르거나 몇 분 후에 다시 시도해 주세요.'
   },
   zh: {
     langName: '中文',
@@ -262,7 +265,8 @@ window.TT_I18N = {
     errSend: '发送失败。请检查网络或把此页面给服务员看。',
     errRate: '此手机发送次数过多，请呼叫服务员。',
     errTooMany: '每次最多发送 30 份。',
-    errUnavail: '部分菜品已无法点单，请咨询服务员。'
+    errUnavail: '部分菜品已无法点单，请咨询服务员。',
+    errBusy: '目前有很多订单等待确认。请呼叫服务员或几分钟后再试。'
   },
   vi: {
     langName: 'Tiếng Việt',
@@ -328,6 +332,7 @@ window.TT_I18N = {
     errSend: 'Không gửi được. Kiểm tra internet hoặc đưa màn hình này cho nhân viên.',
     errRate: 'Điện thoại này đã gửi quá nhiều lần. Vui lòng gọi nhân viên.',
     errTooMany: 'Tối đa 30 món mỗi lần gửi.',
-    errUnavail: 'Một số món hiện không còn. Vui lòng hỏi nhân viên.'
+    errUnavail: 'Một số món hiện không còn. Vui lòng hỏi nhân viên.',
+    errBusy: 'Hiện có nhiều đơn đang chờ xác nhận. Vui lòng gọi nhân viên hoặc thử lại sau vài phút.'
   }
 };
