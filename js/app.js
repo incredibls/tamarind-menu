@@ -266,8 +266,12 @@
     if (c.mapsUrl) links += '<a class="btn" href="' + esc(c.mapsUrl) + '" target="_blank" rel="noopener">📍 ' + esc(L('maps')) + '</a>';
     if (c.reviewUrl) links += '<a class="btn btn-dark" href="' + esc(c.reviewUrl) + '" target="_blank" rel="noopener">⭐ ' + esc(L('review')) + '</a>';
     var qr = payHtml();
+    var howTo = '<details class="howto"><summary class="btn btn-dark">📖 ' + esc(L('howTo')) + '</summary><ol>' +
+      [1, 2, 3, 4].map(function (n) {
+        return '<li>' + esc(L('howTo' + n).replace('%1', L('myOrder')).replace('%2', L('sendToWaiter')).replace('%3', L('sendMore'))) + '</li>';
+      }).join('') + '</ol></details>';
     return '<section class="info sec" id="info" aria-labelledby="info-title"><h2 class="sec-title" id="info-title">' + esc(c.name || L('restaurant')) +
-      '</h2><div class="info-card">' + (rows ? '<dl>' + rows + '</dl>' : '') + (links ? '<div class="links">' + links + '</div>' : '') + qr + '</div></section>';
+      '</h2><div class="info-card">' + howTo + (rows ? '<dl>' + rows + '</dl>' : '') + (links ? '<div class="links">' + links + '</div>' : '') + qr + '</div></section>';
   }
 
   function favPriceHtml(it) {
