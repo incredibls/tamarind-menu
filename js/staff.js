@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var TABLES = 10, POLL_MS = 15000;
+  var TABLES = 8, POLL_MS = 15000;
 
   window.CAB.start({ page: 'staff', langs: ['vi', 'en'], onReady: function (c) {
     var L = c.L, esc = c.esc, $ = c.$;
