@@ -16,6 +16,11 @@
   // online orders (null when config has no Supabase): act = the phone's sent order with its last known server state
   var online = null, act = null, sending = false, sendErr = '', connLost = false, pollT = null;
   var POLL_MS = 5000, MAX_SEND = 30;
+  // Guest favourites: 3 dishes + 1 drink. From 30-day sales when there is enough data, otherwise manual `hit` tags
+  // (dishes) and a `hit` drink or DEFAULT_DRINK. The ⭐ badge follows the tiles shown.
+  var DRINK_SECS = ['coffee', 'juices', 'bar', 'tea'], EXTRA_SEC = 'extras', DEFAULT_DRINK = 'coconut-coffee';
+  var FAV_DISHES = 3, MIN_SALES_ORDERS = 20;
+  var sales = null, favs = [], favSet = {};
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- storage (private mode / blocked storage must not break the menu)
@@ -80,10 +85,52 @@
     return { n: n, sum: sum };
   }
 
+  // ---------- guest favourites
+  function isDrink(it) { return DRINK_SECS.indexOf(it.section) >= 0; }
+  function isDish(it) { return !isDrink(it) && it.section !== EXTRA_SEC; }
+  function hasTag(it, t) { return it.tags.indexOf(t) >= 0; }
+  function computeFavs() {
+    var dishes = M.items.filter(function (it) { return hasTag(it, 'hit') && isDish(it); }).slice(0, FAV_DISHES);
+    var drink = M.items.filter(function (it) { return hasTag(it, 'hit') && isDrink(it); })[0] || byId[DEFAULT_DRINK] || null;
+    if (sales && sales.orders >= MIN_SALES_ORDERS) {
+      var sold = (sales.items || []).map(function (s) { return byId[s.id]; }).filter(function (it) { return it && it.available; });
+      var sd = sold.filter(isDish).slice(0, FAV_DISHES), sk = sold.filter(isDrink)[0];
+      if (sd.length >= FAV_DISHES) dishes = sd;
+      if (sk) drink = sk;
+    }
+    favs = drink ? dishes.concat([drink]) : dishes;
+    favSet = {};
+    favs.forEach(function (it) { favSet[it.id] = true; });
+  }
+  function isHit(it) { return !!favSet[it.id]; }
+  function loadSales() {
+    if (!online) return;
+    online.popular().then(function (res) {
+      if (!res || !Array.isArray(res.items)) return;
+      var before = favs.map(function (it) { return it.id; }).join();
+      sales = res;
+      computeFavs();
+      if (favs.map(function (it) { return it.id; }).join() !== before) refreshFavs(before.split(','));
+    }, function (e) {
+      console.warn('popular dishes:', e.message);
+    });
+  }
+  // swap the favourites block and the cards whose ⭐ changed, without re-rendering the whole menu
+  function refreshFavs(oldIds) {
+    if (filters.length) { renderMenu(); updateOrderUI(); return; }
+    var box = $('favs');
+    if (box) box.outerHTML = favsHtml();
+    oldIds.concat(favs.map(function (it) { return it.id; })).forEach(function (id) {
+      var el = $('d-' + id);
+      if (el && byId[id]) el.outerHTML = dishHtml(byId[id]);
+    });
+    updateOrderUI();
+  }
+
   // ---------- rendering
   function marksHtml(it) {
     var h = '';
-    if (it.tags.indexOf('hit') >= 0) h += '<span class="mark mark-hit">⭐ ' + esc(L('f_hit')) + '</span>';
+    if (isHit(it)) h += '<span class="mark mark-hit">⭐ ' + esc(L('f_hit')) + '</span>';
     if (it.tags.indexOf('new') >= 0) h += '<span class="mark mark-new">' + esc(L('isNew')) + '</span>';
     var star = it.variants.length > 1 ? '*' : '';
     if (it.tags.indexOf('vegan') >= 0) h += '<span class="mark">🌱 ' + esc(L('f_vegan')) + star + '</span>';
@@ -122,7 +169,7 @@
     if (it.variants.length) {
       it.variants.forEach(function (v) {
         var vl = TT.t(v.label, lang);
-        h += '<li><span class="vl">' + esc(vl) + (v.featured && it.tags.indexOf('hit') >= 0 ? ' ⭐' : '') + '</span>' + priceCell(v.price) +
+        h += '<li><span class="vl">' + esc(vl) + (v.featured && isHit(it) ? ' ⭐' : '') + '</span>' + priceCell(v.price) +
           addBtn(it, v.key, name + ' — ' + vl) + '</li>';
       });
     } else {
@@ -135,6 +182,7 @@
   function matches(it) {
     return filters.every(function (f) {
       if (f === 'veg') return it.tags.indexOf('veg') >= 0 || it.tags.indexOf('vegan') >= 0;
+      if (f === 'hit') return isHit(it);
       return it.tags.indexOf(f) >= 0;
     });
   }
@@ -164,15 +212,7 @@
       (filters.length ? '<button class="chip reset" type="button" data-act="reset">' + esc(L('reset')) + '</button>' : '') +
       '</div></section>';
 
-    var hits = M.items.filter(function (it) { return it.tags.indexOf('hit') >= 0; });
-    if (!filters.length && hits.length) {
-      h += '<section class="favs" id="favs"><h2 class="sec-title">⭐ ' + esc(L('favourites')) + '</h2><div class="fav-list">' +
-        hits.map(function (it) {
-          return '<button class="fav" type="button" data-act="goto" data-id="' + esc(it.id) + '">' +
-            (it.photo ? '<img src="' + esc(it.photo) + '" alt="" loading="lazy">' : '<div class="ph-empty">🌿</div>') +
-            '<span>' + esc(TT.t(it.name, lang)) + '</span><b>' + favPriceHtml(it) + '</b></button>';
-        }).join('') + '</div></section>';
-    }
+    if (!filters.length) h += favsHtml();
 
     var navH = '';
     M.sections.forEach(function (s) {
@@ -196,6 +236,16 @@
     $('secnav').innerHTML = navH;
     measureHead();
     onScroll();
+  }
+
+  function favsHtml() {
+    if (!favs.length) return '';
+    return '<section class="favs" id="favs"><h2 class="sec-title">⭐ ' + esc(L('favourites')) + '</h2><div class="fav-list">' +
+      favs.map(function (it) {
+        return '<button class="fav" type="button" data-act="goto" data-id="' + esc(it.id) + '">' +
+          (it.photo ? '<img src="' + esc(it.photo) + '" alt="" loading="lazy">' : '<div class="ph-empty">🌿</div>') +
+          '<span>' + esc(TT.t(it.name, lang)) + '</span><b>' + favPriceHtml(it) + '</b></button>';
+      }).join('') + '</div></section>';
   }
 
   function infoHtml() {
@@ -542,10 +592,12 @@
     act = online && online.active();
     // a finished order seen more than 12 h ago is not shown again
     if (act && (!act.data || (!isOpen(act.data) && Date.now() - (act.seen || 0) > 12 * 3600e3))) { online.forget(); act = null; }
+    computeFavs();
     renderHeader();
     renderMenu();
     updateOrderUI();
     if (act && isOpen(act.data)) pollOnce();
+    loadSales();
   }).catch(function (e) {
     console.error(e);
     $('main').innerHTML = '<p class="error">Menu could not be loaded. Please refresh the page.</p>';

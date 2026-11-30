@@ -4,7 +4,7 @@
   'use strict';
 
   var LS_DEVICE = 'tt_device', LS_ACTIVE = 'tt_active_order';
-  var TIMEOUT = 12000;
+  var TIMEOUT = 12000, POPULAR_TIMEOUT = 3000;
 
   function sget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function sset(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
@@ -26,11 +26,11 @@
     var url = String(config.supabaseUrl || '').trim().replace(/\/+$/, ''), key = String(config.supabaseAnonKey || '').trim();
     if (!url || !key) return null;
 
-    function rpc(name, args) {
+    function rpc(name, args, timeout) {
       var headers = { 'Content-Type': 'application/json', apikey: key };
       if (/^eyJ/.test(key)) headers.Authorization = 'Bearer ' + key;   // legacy JWT anon key; sb_publishable_ keys go in apikey only
       var ctl = window.AbortController ? new AbortController() : null;
-      var timer = ctl ? setTimeout(function () { ctl.abort(); }, TIMEOUT) : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, timeout || TIMEOUT) : null;
       return fetch(url + '/rest/v1/rpc/' + name, {
         method: 'POST', headers: headers, body: JSON.stringify(args), cache: 'no-store', signal: ctl ? ctl.signal : undefined
       }).then(function (r) {
@@ -89,7 +89,12 @@
       });
     }
 
-    return { active: active, send: send, poll: poll, forget: forget };
+    // Best sellers of the last 30 days: {orders, items: [{id, kind: 'dish' | 'drink', qty}]}
+    function popular() {
+      return rpc('popular_dishes', { p_days: 30, p_limit: 3 }, POPULAR_TIMEOUT);
+    }
+
+    return { active: active, send: send, poll: poll, forget: forget, popular: popular };
   }
 
   window.TT_ONLINE = { create: create };
