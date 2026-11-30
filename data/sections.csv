@@ -1,0 +1,16 @@
+id,order,title_en,title_ru,title_ko,title_zh,title_vi,note_en,note_ru,note_ko,note_zh,note_vi
+breakfast,5,Breakfast,Завтраки,아침 식사,早餐,Bữa Sáng,Served 8:00–14:00. Phở and bánh mì are also served from the morning. Breakfast set: any breakfast + coffee or juice for 30k more.,Подаём с 8:00 до 14:00. Фо и бань ми — тоже с самого утра. Сет: любой завтрак + кофе или сок за 30k.,조식 제공 시간 8:00–14:00. 쌀국수(퍼)와 반미도 아침부터 드실 수 있습니다. 조식 세트: 아침 메뉴 + 커피 또는 주스 30k 추가.,早餐供应时间 8:00–14:00。河粉和法棍也从早上开始供应。早餐套餐：任意早餐 + 咖啡或果汁，加 30k。,"Phục vụ 8:00–14:00. Phở và bánh mì cũng có từ sáng sớm. Combo bữa sáng: món sáng bất kỳ + cà phê hoặc nước ép, thêm 30k."
+starters,10,Starters,Закуски,스타터,开胃菜,Khai Vị,,,,,
+salads,20,Salads,Салаты,샐러드,沙拉,Salad,,,,,
+soups,30,Soups,Супы,수프,汤,Súp,,,,,
+banhmi,40,Bánh Mì & Light Meals,Багеты и лёгкие блюда,반미 & 라이트 밀,法棍 & 轻食,Bánh Mì & Món Nhẹ,,,,,
+mains,50,Signature Mains,Фирменные блюда,시그니처 메인,招牌主菜,Món Chính Đặc Biệt,,,,,
+seafood,60,Fish & Seafood,Рыба и морепродукты,생선 & 해산물,鱼 & 海鲜,Cá & Hải Sản,,,,,
+plant,70,Plant-Based,Вегетарианское,플랜트 베이스,素食,Món Chay,,,,,
+rice,80,Rice & Noodles,Рис и лапша,라이스 & 누들,米饭 & 面条,Cơm & Mì,,,,,
+extras,90,Extras,Добавки,추가 메뉴,加点,Món Thêm,,,,,
+desserts,100,Desserts,Десерты,디저트,甜点,Món Tráng Miệng,,,,,
+coffee,110,Coffee,Кофе,커피,咖啡,Cà Phê,,,,,
+juices,120,Fresh Juices & Smoothies,Соки и смузи,주스 & 스무디,果汁 & 果昔,Nước Ép & Sinh Tố,,,,,
+bar,130,"Beer, Wine & Cocktails","Пиво, вино и коктейли","맥주, 와인 & 칵테일",啤酒、葡萄酒 & 鸡尾酒,"Bia, Rượu Vang & Cocktail",,,,,
+tea,140,Tea & Soft Drinks,Чай и напитки,차 & 음료,茶 & 软饮,Trà & Nước Ngọt,,,,,

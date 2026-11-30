@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+  <title>The Tamarind Tree — Menu</title>
+  <meta name="description" content="The Tamarind Tree — Restaurant & Coffee, 256 Tô Hiến Thành, Đà Nẵng. Menu in English, Русский, 한국어, 中文, Tiếng Việt.">
+  <meta name="theme-color" content="#5D4037">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261130j">
+</head>
+<body>
+  <div class="hero" id="hero">
+    <div class="hero-top">
+      <img class="hero-branch" src="img/brand/branch-left.svg" alt="">
+      <div class="hero-name">
+        <h1 class="hero-title">The Tamarind Tree</h1>
+        <p class="hero-sub">Restaurant &amp; Coffee</p>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <img src="img/brand/emblem.svg" alt="">
+        <div class="emblem-name"><span class="e-the">The</span> <span>Tamarind</span> <span class="e-tree">Tree</span></div>
+      </div>
+    </div>
+    <img class="hero-scene" src="img/brand/cafe.svg" alt="">
+    <p class="hero-menu">MENU</p>
+  </div>
+
+  <header class="head" id="head">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="brand">The Tamarind Tree</div>
+        <div class="langs" id="langs" role="group" aria-label="Language"></div>
+        <a class="icon-btn" id="info-link" href="#info">Info</a>
+      </div>
+      <nav class="secnav" id="secnav" aria-label="Menu sections"></nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <p class="loading" id="loading">…</p>
+  </main>
+
+  <button class="orderbar" id="orderbar" type="button" hidden>
+    <span class="ob-count" id="ob-count">0</span>
+    <span class="ob-title" id="ob-title">My order</span>
+    <span class="ob-sum" id="ob-sum"></span>
+  </button>
+
+  <div class="overlay center" id="order-ov" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="order-title">
+      <div class="sheet-head">
+        <h2 id="order-title">My order</h2>
+        <button class="btn" type="button" id="order-close">×</button>
+      </div>
+      <div class="sheet-body" id="order-body"></div>
+      <div class="sheet-foot" id="order-foot"></div>
+    </section>
+  </div>
+
+  <div class="overlay lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+    <button class="btn close-x" type="button" id="lb-close">×</button>
+    <figure>
+      <img id="lb-img" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+  <script src="js/i18n.js?v=20261130j"></script>
+  <script src="js/data.js?v=20261130j"></script>
+  <script src="js/online.js?v=20261130j"></script>
+  <script src="js/app.js?v=20261130j"></script>
+</body>
+</html>

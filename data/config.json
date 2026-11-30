@@ -1,0 +1,24 @@
+{
+  "name": "The Tamarind Tree",
+  "address": "256 Tô Hiến Thành, An Hải, Đà Nẵng",
+  "hours": "8:00–21:30",
+  "breakfastHours": "8:00–14:00",
+  "wifiName": "The Tamarind Tree 5G",
+  "wifiPassword": "danang1230",
+  "wifiSecurity": "WPA",
+  "phone": "",
+  "zalo": "",
+  "whatsapp": "",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Tamarind%20Tree%20256%20T%C3%B4%20Hi%E1%BA%BFn%20Th%C3%A0nh%20%C4%90%C3%A0%20N%E1%BA%B5ng",
+  "reviewUrl": "https://maps.google.com/?cid=857310504341233008",
+  "paymentQrs": [
+    { "bank": "VPBank", "payload": "00020101021138530010A0000007270123000697043201096258835390208QRIBFTTA53037045802VN6304F2A9" },
+    { "bank": "ACB", "payload": "00020101021138520010A000000727012201083458375700069704160208QRIBFTTA620053037045802VN6304D850" }
+  ],
+  "supabaseUrl": "https://dkqoayelkjmmobbpdaky.supabase.co",
+  "supabaseAnonKey": "sb_publishable_8xVKdbvEivLEpSU4HVUvsw_8456Hzg8",
+  "sheetCsvUrl": {
+    "menu": "",
+    "sections": ""
+  }
+}
