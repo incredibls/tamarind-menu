@@ -527,8 +527,8 @@
       if (e.target === $('lightbox') || e.target.closest('#lightbox figure')) closeOverlay($('lightbox'));
       return;
     }
-    var act = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v') || '';
-    switch (act) {
+    var cmd = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v') || '';
+    switch (cmd) {
       case 'lang':
         lang = b.getAttribute('data-lang');
         sset(LS_LANG, lang);
