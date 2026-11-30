@@ -326,7 +326,8 @@
   }
   function sentHtml() {
     var d = act.data;
-    var h = '<div class="ost st-' + esc(d.status) + '" id="order-status"><div class="ost-no"><small>' + esc(L('orderNo')) + '</small><b>№ ' +
+    var h = '<div class="ost st-' + esc(d.status) + '" id="order-status">' +
+      (isOpen(d) ? '' : '<button class="ost-x" type="button" data-act="forget-order" aria-label="' + esc(L('close')) + '">×</button>') + '<div class="ost-no"><small>' + esc(L('orderNo')) + '</small><b>№ ' +
       esc(d.code) + '</b></div>' + (isOpen(d) ? '<p class="ost-show">' + esc(L('showNumber')) + '</p>' : '') +
       '<p class="ost-st">' + esc(statusText(d)) + '</p>';
     if (d.items && d.items.length) {
@@ -337,7 +338,6 @@
       }).join('') + '</ul><div class="tot"><span>' + esc(L('total')) + '</span><span id="sent-total">' + esc(TT.fmtVnd(sentTotal(d))) + '</span></div>';
     }
     if (connLost) h += '<p class="ost-warn">' + esc(L('connLost')) + '</p>';
-    if (!isOpen(d)) h += '<button class="btn btn-sm" type="button" data-act="forget-order">' + esc(L('newOrder')) + '</button>';
     return h + '</div>';
   }
   function sendErrText(e) {

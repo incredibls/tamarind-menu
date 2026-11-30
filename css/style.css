@@ -394,7 +394,7 @@ a { color: var(--brown); }
 .btn-send { width: 100%; min-height: 52px; background: var(--orange); border-color: var(--orange); color: #fff; font-size: 17px; }
 .btn-send[disabled] { opacity: .7; cursor: progress; }
 .send-err { margin: 0; padding: 8px 10px; border-radius: 8px; background: #fde8e1; color: #9a2f12; font-size: 14px; font-weight: 600; }
-.ost { margin: 8px 0 4px; padding: 14px; border-radius: var(--radius); background: #fff; border: 2px solid var(--orange); display: grid; gap: 6px; text-align: center; }
+.ost { position: relative; margin: 8px 0 4px; padding: 14px; border-radius: var(--radius); background: #fff; border: 2px solid var(--orange); display: grid; gap: 6px; text-align: center; }
 .ost-no small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--brown-3); }
 .ost-no b { display: block; font-size: 56px; line-height: 1.05; color: var(--price); font-variant-numeric: tabular-nums; }
 .ost-show { margin: 0; font-weight: 700; }
@@ -406,6 +406,7 @@ a { color: var(--brown); }
 .ost .ol { text-align: left; }
 .ost .tot { font-size: 17px; }
 .ost .btn-sm { justify-self: center; margin: 4px 0 0; }
+.ost-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; font-size: 30px; line-height: 1; color: var(--brown-3); cursor: pointer; }
 .ol-sent li.pend { background: #fff6e3; }
 .aw { color: var(--price); font-weight: 600; }
 .ost-warn { margin: 0; font-size: 13px; color: #9a2f12; }
