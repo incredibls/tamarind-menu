@@ -48,7 +48,7 @@ morning-glory,plant,60,STIR MORNING GLORY,Водяной шпинат жарен
 fried-rice,rice,10,FRIED RICE,Жареный рис,볶음밥,炒饭,Cơm Chiên,,,,,,,*Chicken/Курица/닭고기/鸡肉/Gà=75|Beef/Говядина/소고기/牛肉/Bò=80|Shrimp/Креветки/새우/虾/Tôm=80|Tofu & vegetables/Тофу и овощи/두부와 야채/豆腐蔬菜/Đậu rau=70|Egg/Яйцо/계란/鸡蛋/Trứng=65|Seafood/Морепродукты/해산물/海鲜/Hải sản=115|Pork/Свинина/돼지고기/猪肉/Thịt heo=70,"hit,veg,seafood,rice",yes,img/dishes/fried-rice-with-chicken.webp
 fried-noodles,rice,20,NOODLES WITH VEGETABLES,Лапша с овощами,야채 볶음면,蔬菜炒面,Mì Xào,,,,,,,Chicken/Курица/닭고기/鸡肉/Gà=70|Beef/Говядина/소고기/牛肉/Bò=80|Shrimp/Креветки/새우/虾/Tôm=80|Tofu/Тофу/두부/豆腐/Đậu hũ=70|Egg/Яйцо/계란/鸡蛋/Trứng=70|Seafood/Морепродукты/해산물/海鲜/Hải sản=115|Pork/Свинина/돼지고기/猪肉/Thịt heo=70,"veg,seafood",yes,img/dishes/noodles-with-chicken-and-vegetables.webp
 cao-lau,rice,25,CAO LẦU — NOODLE & PORK,Као Лау (лапша со свининой),까오라우 — 국수와 돼지고기,高楼面,Cao Lầu,,,,,,60,,,yes,img/dishes/cao-lau-noodle-and-pork.webp
-mi-quang,rice,30,MÌ QUẢNG,Ми Куанг,미꽝,广南面,Mì Quảng,Da Nang's turmeric noodles,Лапша с куркумой — главное блюдо Дананга,다낭 대표 강황 국수,岘港特色黄面,Mì Quảng đặc sản Đà Nẵng,,,new,no,img/dishes/mi-quang.webp
+mi-quang,rice,30,MÌ QUẢNG,Ми Куанг,미꽝,广南面,Mì Quảng,Da Nang's turmeric noodles,Лапша с куркумой — главное блюдо Дананга,다낭 대표 강황 국수,岘港特色黄面,Mì Quảng đặc sản Đà Nẵng,60,,new,yes,img/dishes/mi-quang.webp
 steamed-rice,extras,10,STEAMED RICE,Рис отварной,공기밥,白米饭,Cơm Trắng,,,,,,15,,"veg,vegan,rice",yes,img/dishes/steamed-rice.webp
 french-fries,extras,20,FRENCH FRIES,Картофель фри,감자튀김,炸薯条,Khoai Tây Chiên,,,,,,50,,"veg,vegan",yes,img/dishes/french-fries.webp
 bread-jam,extras,30,TOAST WITH BUTTER & JAM,Тост с маслом и джемом,버터 & 잼 토스트,黄油果酱吐司,Bánh Mì Nướng Bơ Mứt,,,,,,35,,veg,yes,img/dishes/bread-jam.webp
@@ -56,7 +56,7 @@ sweet-pancake,desserts,10,SWEET PANCAKE,Сладкий блинчик,팬케이�
 fruit-salad,desserts,20,FRUIT SALAD,Фруктовый салат,과일 샐러드,水果沙拉,Salad Trái Cây,,,,,,60,,"veg,vegan",yes,img/dishes/fruit-salad.webp
 coconut-coffee,coffee,10,COCONUT COFFEE,Кофе кокосовый,코코넛 커피,椰子咖啡,Cà Phê Dừa,,,,,,50,,,yes,img/dishes/coconut-coffee.webp
 salt-coffee,coffee,20,COFFEE SALT,Кофе солёный,커피 솔트,盐咖啡,Cà Phê Muối,,,,,,45,,,yes,img/dishes/coffee-salt.webp
-egg-coffee,coffee,30,EGG COFFEE,Яичный кофе,에그 커피,鸡蛋咖啡,Cà Phê Trứng,,,,,,,,new,no,img/dishes/egg-coffee.webp
+egg-coffee,coffee,30,EGG COFFEE,Яичный кофе,에그 커피,鸡蛋咖啡,Cà Phê Trứng,,,,,,50,,new,yes,img/dishes/egg-coffee.webp
 black-coffee,coffee,40,VIETNAMESE COFFEE (BLACK) HOT / COLD,Вьетнамский кофе чёрный (горячий / холодный),베트남 블랙 커피 (핫/콜드),越南黑咖啡（热/冰）,Cà Phê Đen (Nóng/Lạnh),,,,,,35,,,yes,img/dishes/vietnamese-coffee-black-hot-or-cold.webp
 milk-coffee,coffee,50,COFFEE MILK HOT / COLD,Кофе с молоком (горячий / холодный),커피 밀크 (핫/콜드),牛奶咖啡（热/冰）,Cà Phê Sữa (Nóng/Lạnh),,,,,,35,,,yes,img/dishes/coffee-milk-hot-or-cold.webp
 espresso,coffee,55,ESPRESSO,Эспрессо,에스프레소,意式浓缩咖啡,Espresso,,,,,,30,,,yes,img/dishes/espresso.webp
